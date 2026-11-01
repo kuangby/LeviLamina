@@ -9,6 +9,11 @@
 #include "ll/api/io/Logger.h"
 #include "ll/api/mod/Manifest.h"
 
+namespace ll::mod_settings {
+class ModSettings;
+class ModSettingsGroup;
+} // namespace ll::mod_settings
+
 namespace ll::mod {
 
 LLNDAPI std::filesystem::path const& getModsRoot();
@@ -52,6 +57,12 @@ public:
     LLNDAPI std::filesystem::path const& getBehaviorDir() const;
 
     LLNDAPI io::Logger& getLogger() const;
+
+#ifdef LL_PLAT_C
+    LLNDAPI std::shared_ptr<mod_settings::ModSettings> getSettings() const;
+
+    LLNDAPI std::shared_ptr<mod_settings::ModSettingsGroup> getSettingsGroup() const;
+#endif
 
     [[nodiscard]] bool isEnabled() const { return getState() == State::Enabled; }
 

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "mc/_HeaderOutputPredefine.h"
+#include "mc/client/settings/IOptionsDataProvider.h"
 
 // auto generated inclusion list
 #include "mc/client/settings/Component.h"

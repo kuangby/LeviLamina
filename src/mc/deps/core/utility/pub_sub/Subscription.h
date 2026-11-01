@@ -12,7 +12,7 @@ public:
     // prevent constructor by default
     Subscription& operator=(Subscription const&);
     Subscription(Subscription const&);
-    Subscription();
+    Subscription() = default;
 
 public:
     // member functions
